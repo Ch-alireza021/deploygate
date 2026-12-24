@@ -1,0 +1,56 @@
+name: CI & Vercel Deployment Verification
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Lint & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Verify environment template integrity
+        run: |
+          test -f .env.example
+          if grep -Eq '^(VITE_|NEXT_PUBLIC_).*(SERVICE_ROLE|SECRET|PASSWORD|DATABASE_URL)' .env.example; then
+            echo "ERROR: Server-only secret key must not use a public prefix!"
+            exit 1
+          fi
+
+      - name: TypeScript typecheck
+        run: npm run lint
+
+      - name: Production build verification
+        run: npm run build
+        env:
+          VITE_APP_ENV: preview
+          VITE_APP_URL: https://preview.example.com
+
+      - name: Check migrations for unsafe unreviewed destructive SQL
+        run: |
+          if [ -d supabase/migrations ]; then
+            if grep -rnIE 'DROP TABLE|TRUNCATE TABLE|DROP DATABASE' supabase/migrations; then
+              echo "WARNING: Destructive SQL detected — require manual DBA review before production apply."
+              exit 1
+            fi
+          fi

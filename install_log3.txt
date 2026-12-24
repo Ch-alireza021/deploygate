@@ -1,0 +1,19 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn cleanup Failed to remove some directories [
+npm warn cleanup   [
+npm warn cleanup     'D:\\next\\deploygate (1)\\node_modules\\@typescript\\typescript-freebsd-arm64',
+npm warn cleanup     [Error: EBUSY: resource busy or locked, rmdir 'D:\next\deploygate (1)\node_modules\@typescript\typescript-freebsd-arm64'] {
+npm warn cleanup       errno: -4082,
+npm warn cleanup       code: 'EBUSY',
+npm warn cleanup       syscall: 'rmdir',
+npm warn cleanup       path: 'D:\\next\\deploygate (1)\\node_modules\\@typescript\\typescript-freebsd-arm64'
+npm warn cleanup     }
+npm warn cleanup   ]
+npm warn cleanup ]
+
+added 190 packages, and audited 197 packages in 21s
+
+38 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities

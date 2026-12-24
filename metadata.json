@@ -1,0 +1,6 @@
+{
+  "name": "DeployGate",
+  "description": "Bilingual English/Persian Vercel, GitHub CI/CD, and Supabase deployment readiness workspace with light and dark themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

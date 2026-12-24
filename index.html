@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeployGate — Vercel &amp; Supabase Deployment Workspace</title>
+    <meta name="description" content="Bilingual English/Persian Vercel, GitHub CI/CD, and Supabase deployment readiness workspace with light and dark themes." />
+    <meta property="og:title" content="DeployGate — Vercel &amp; Supabase Deployment Workspace" />
+    <meta property="og:description" content="Bilingual English/Persian Vercel, GitHub CI/CD, and Supabase deployment readiness workspace with light and dark themes." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var rawTheme = localStorage.getItem('deploygate_theme');
+          var theme = rawTheme ? JSON.parse(rawTheme) : null;
+          if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var rawLang = localStorage.getItem('deploygate_lang');
+          var lang = rawLang ? JSON.parse(rawLang) : null;
+          if (lang === 'fa') {
+            document.documentElement.lang = 'fa';
+            document.documentElement.dir = 'rtl';
+          } else {
+            document.documentElement.lang = 'en';
+            document.documentElement.dir = 'ltr';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

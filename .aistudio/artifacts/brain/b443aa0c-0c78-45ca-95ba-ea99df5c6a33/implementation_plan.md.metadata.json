@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan to evolve DeployGate into a beginner-friendly, bilingual (EN/FA RTL/LTR) guided Vercel deployment wizard and project dashboard supporting static HTML, React/Vite, and Next.js with free Vercel-compatible serverless inspection, Deploy Hook triggering, automated error diagnostics, and downloadable ZIP bundles.",
+  "updatedAt":  "2026-12-23T19:57:56.929440954Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}
