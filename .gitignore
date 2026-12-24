@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+*_log.txt
+inspect_result.json
