@@ -937,6 +937,27 @@ export function LaunchWizardView({
       {/* STEP 3: Environment Variables & Safety */}
       {project.currentStep === 3 && (
         <section className="space-y-5">
+          <div className="p-4 rounded-xl border border-sky-200 dark:border-sky-900/70 bg-sky-50/70 dark:bg-sky-950/30 text-xs text-slate-700 dark:text-slate-200 leading-relaxed space-y-2">
+            <p className="font-semibold text-sm text-slate-900 dark:text-slate-50">
+              {isFa ? '🎓 اول: متغیر محیطی اصلاً چیست؟' : '🎓 First: What is an environment variable?'}
+            </p>
+            <p>
+              {isFa
+                ? 'تصور کنید سایت شما یک کارمند است و یک برگه یادداشت روی میزش دارد: «آدرس سایت این است، رمز دیتابیس آن است». برنامه‌نویس‌ها این یادداشت‌ها را داخل کد نمی‌نویسند، بلکه جداگانه به برنامه می‌دهند تا اگر روزی تغییر کنند، لازم نباشد کد را دست بزنند. به همین یادداشت‌ها «متغیر محیطی» می‌گویند.'
+                : 'Think of your site as an employee with a sticky note on the desk: “here is the site URL, here is the database password”. Developers keep these notes out of the code so they can change them later without touching the code. These notes are called environment variables.'}
+            </p>
+            <p>
+              {isFa
+                ? 'این جدول فقط یک «لیست چک» است — شما اینجا چیزی را وارد یا نصب نمی‌کنید! اگر پروژه‌تان از سوپابیس یا دیتابیس استفاده نمی‌کند، می‌توانید بدون نگرانی تیک «بررسی کردم» را بزنید و رد شوید. اگر بعداً لازم شد، در پنل ورسل هم می‌توان اضافه‌شان کرد.'
+                : 'This table is just a checklist — you don’t enter or install anything here! If your project doesn’t use Supabase or a database, you can confidently tick the review box below and continue. You can always add them later in the Vercel dashboard.'}
+            </p>
+            <p>
+              {isFa
+                ? 'معنی سه ستون تیک: «لوکال» یعنی روی کامپیوتر خودتان، «پیش‌نمایش» یعنی نسخه آزمایشی ورسل، و «اصلی» یعنی سایت نهایی که بازدیدکنندگان می‌بینند.'
+                : 'The three tick columns: “Local” = your own computer, “Preview” = Vercel’s test version, and “Prod” = the final site visitors see.'}
+            </p>
+          </div>
+
           <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-600 dark:text-slate-300 leading-relaxed flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 shrink-0 text-sky-600 dark:text-sky-400 mt-0.5" />
             <p>
@@ -1035,6 +1056,9 @@ export function LaunchWizardView({
                           <div className="font-mono font-medium text-slate-900 dark:text-slate-100" dir="ltr">
                             {v.key}
                           </div>
+                          <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
+                            {v.description[locale]}
+                          </p>
                           {leak && (
                             <p className="text-[11px] font-medium text-rose-700 dark:text-rose-400 mt-0.5">
                               {isFa ? 'خطر افشای کلید در مرورگر' : 'Client leak risk'}
