@@ -602,9 +602,24 @@ export function LaunchWizardView({
     }
   };
 
-  const vercelImportUrl = project.repoUrl.trim().startsWith('https://github.com/')
-    ? `https://vercel.com/new/clone?repository-url=${encodeURIComponent(project.repoUrl.trim())}`
-    : 'https://vercel.com/new';
+  // Official Vercel Deploy Button — pre-fills repo, project name, and repo name so the
+  // beginner only reviews and clicks "Deploy" on Vercel's own screen.
+  const buildVercelImportUrl = (): string => {
+    const repo = project.repoUrl.trim();
+    if (repo.startsWith('https://github.com/')) {
+      const segments = new URL(repo).pathname.split('/').filter(Boolean);
+      const repoName = segments[1] ?? project.name;
+      const params = new URLSearchParams({
+        'repository-url': repo,
+        'project-name': project.name || repoName,
+        'repository-name': repoName,
+      });
+      return `https://vercel.com/new/clone?${params.toString()}`;
+    }
+    return 'https://vercel.com/new';
+  };
+  const vercelImportUrl = buildVercelImportUrl();
+  const isGithubRepo = project.repoUrl.trim().startsWith('https://github.com/');
 
   const frameworkCards: { id: FrameworkType; title: string; desc: string }[] = [
     {
@@ -1212,37 +1227,97 @@ export function LaunchWizardView({
         <section className="space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* One-Click Import to Vercel */}
-            <div className="p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4">
+            <div className="p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col gap-4">
               <div className="space-y-2">
                 <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
-                  {isFa ? '۱. انتشار اولیه با یک کلیک در ورسل' : '1. First-Time Launch on Vercel'}
+                  {isFa ? '۱. انتشار با یک کلیک در ورسل' : '1. One-Click Launch on Vercel'}
                 </h2>
-                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                  {isFa
-                    ? 'پس از قرار دادن فایل‌های پکیج ZIP داخل مخزن گیت‌هاب، دکمه زیر مستقیم صفحه ایمپورت رسمی ورسل را برای پروژه شما باز می‌کند.'
-                    : 'After adding your ZIP config files to GitHub, this opens Vercel’s official one-click import screen pre-filled with your repository.'}
-                </p>
+                {isGithubRepo ? (
+                  <ol className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 space-y-1.5 list-decimal ps-4">
+                    <li>
+                      {isFa
+                        ? 'روی دکمه «دیپلوی کن» بزنید — صفحه رسمی ورسل در تب جدید باز می‌شود.'
+                        : 'Click the Deploy button — Vercel’s official screen opens in a new tab.'}
+                    </li>
+                    <li>
+                      {isFa
+                        ? 'اگر از قبل حساب ندارید، با گیت‌هاب یک حساب رایگان بسازید (چند ثانیه بیشتر طول نمی‌کشد).'
+                        : 'If you don’t have an account yet, sign up for free with GitHub (takes seconds).'}
+                    </li>
+                    <li>
+                      {isFa
+                        ? 'همه‌چیز از قبل پر شده است؛ فقط دکمه «Deploy» را بزنید و ۱ تا ۲ دقیقه صبر کنید.'
+                        : 'Everything is pre-filled; just click “Deploy” and wait 1–2 minutes.'}
+                    </li>
+                    <li>
+                      {isFa
+                        ? 'لینک سایت آماده‌ی شما نمایش داده می‌شود — آن را در کادر پایین صفحه تست کنید.'
+                        : 'Your live URL appears — test it in the form below.'}
+                    </li>
+                  </ol>
+                ) : (
+                  <div className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 space-y-2">
+                    <p>
+                      {isFa
+                        ? 'برای دیپلوی رایگان، اول کدهای پروژه باید روی گیت‌هاب باشند. اگر مخزن ندارید:'
+                        : 'To deploy for free, your code must first be on GitHub. If you don’t have a repository yet:'}
+                    </p>
+                    <ol className="space-y-1.5 list-decimal ps-4">
+                      <li>
+                        {isFa ? 'در گیت‌هاب یک مخزن جدید عمومی بسازید: ' : 'Create a new public repository on GitHub: '}
+                        <a
+                          href="https://github.com/new"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 font-medium text-sky-700 dark:text-sky-400 hover:underline"
+                        >
+                          github.com/new
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </li>
+                      <li>
+                        {isFa
+                          ? 'فایل‌های پکیج ZIP مرحله ۴ را داخل مخزن آپلود کنید (Upload files).'
+                          : 'Upload the ZIP bundle files from Step 4 into the repo (Upload files).'}
+                      </li>
+                      <li>
+                        {isFa
+                          ? 'لینک مخزن را در مرحله ۱ وارد و بررسی کنید، سپس به همین مرحله برگردید.'
+                          : 'Paste the repo URL in Step 1, inspect it, then return here.'}
+                      </li>
+                    </ol>
+                  </div>
+                )}
               </div>
-              <a
-                href={vercelImportUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() =>
-                  onLogHistory({
-                    method: 'vercel-import',
-                    status: 'success',
-                    summary: {
-                      en: 'Opened official Vercel import flow',
-                      fa: 'صفحه ایمپورت رسمی ورسل باز شد',
-                    },
-                  })
-                }
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors w-fit"
-              >
-                <Rocket className="w-4 h-4" />
-                <span>{isFa ? 'باز کردن ورسل و دیپلوی' : 'Import & Deploy on Vercel'}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              {isGithubRepo && (
+                <>
+                  <a
+                    href={vercelImportUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() =>
+                      onLogHistory({
+                        method: 'vercel-import',
+                        status: 'success',
+                        summary: {
+                          en: 'Opened official Vercel import flow',
+                          fa: 'صفحه ایمپورت رسمی ورسل باز شد',
+                        },
+                      })
+                    }
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-sky-400 transition-colors w-fit"
+                  >
+                    <Rocket className="w-4 h-4" />
+                    <span>{isFa ? 'دیپلوی کن — رایگان روی ورسل' : 'Deploy Now — Free on Vercel'}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-500">
+                    {isFa
+                      ? 'پلن Hobby ورسل برای سایت‌های شخصی کاملاً رایگان است و نیازی به کارت بانکی ندارد.'
+                      : 'Vercel’s Hobby plan is completely free for personal sites and requires no credit card.'}
+                  </p>
+                </>
+              )}
             </div>
 
             {/* Real Deploy Hook Trigger */}
