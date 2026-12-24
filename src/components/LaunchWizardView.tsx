@@ -1226,6 +1226,64 @@ export function LaunchWizardView({
       {project.currentStep === 5 && (
         <section className="space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* Beginner guide: what you'll see on Vercel */}
+            <div className="p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col gap-4 lg:col-span-2">
+              <div className="space-y-1.5">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+                  {isFa ? '🎓 راهنمای کامل: در سایت ورسل چه می‌بینید؟' : '🎓 Full Guide: What You Will See on Vercel'}
+                </h2>
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  {isFa
+                    ? 'بعد از زدن دکمه دیپلوی، ورسل چند صفحه نشان می‌دهد. دقیقاً بدانید در هر صفحه چه کاری (و چه کاری نه!) باید انجام دهید:'
+                    : 'After clicking Deploy, Vercel shows a few screens. Know exactly what to do (and what NOT to do) on each one:'}
+                </p>
+              </div>
+              <ol className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                {[
+                  {
+                    title: isFa ? '۱. صفحه ورود (Sign Up)' : '1. Login Screen',
+                    body: isFa
+                      ? 'روی «Continue with GitHub» بزنید و با حساب گیت‌هاب خود وارد شوید. اجازه دسترسی گیت‌هاب را تایید کنید. بدون کارت بانکی!'
+                      : 'Click “Continue with GitHub” and sign in with your GitHub account. Approve the access request. No credit card needed!',
+                  },
+                  {
+                    title: isFa ? '۲. صفحه تنظیمات (Configure)' : '2. Configure Screen',
+                    body: isFa
+                      ? 'نام پروژه و نوع فریم‌ورک از قبل پر شده است. متغیرهای محیطی را خالی بگذارید و هیچ تنظیمی را تغییر ندهید — فقط به پایین بروید.'
+                      : 'Project name and framework are pre-filled. Leave environment variables empty and change nothing — just scroll down.',
+                  },
+                  {
+                    title: isFa ? '۳. صفحه ساخت (Build Logs)' : '3. Build Logs Screen',
+                    body: isFa
+                      ? '۱ تا ۲ دقیقه صبر کنید. ورسل خودش کد را می‌سازد. اگر «Congratulations!» دیدید یعنی موفق شده. نگران متن‌های انگلیسی نباشید!'
+                      : 'Wait 1–2 minutes. Vercel builds the code itself. “Congratulations!” means success. Don’t worry about the English text!',
+                  },
+                  {
+                    title: isFa ? '۴. صفحه نتیجه (Dashboard)' : '4. Dashboard Screen',
+                    body: isFa
+                      ? 'دکمه «Continue to Dashboard» را بزنید. آدرس سایت شما (مثل deploygate.vercel.app) بالای صفحه است — روی Visit بزنید تا سایتتان باز شود!'
+                      : 'Click “Continue to Dashboard”. Your site URL (like deploygate.vercel.app) is at the top — click Visit to open your site!',
+                  },
+                ].map((s) => (
+                  <li
+                    key={s.title}
+                    className="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 space-y-1.5 list-none"
+                  >
+                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">{s.title}</p>
+                    <p className="leading-relaxed text-slate-600 dark:text-slate-400">{s.body}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-500 flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <span>
+                  {isFa
+                    ? 'پلن رایگان Hobby ورسل برای سایت‌های شخصی کافی است: بدون کارت بانکی، با دامنه رایگان vercel.app و محدودیت سخاوتمندانه.'
+                    : 'Vercel’s free Hobby plan is enough for personal sites: no credit card, a free vercel.app domain, and generous limits.'}
+                </span>
+              </p>
+            </div>
+
             {/* One-Click Import to Vercel */}
             <div className="p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col gap-4">
               <div className="space-y-2">
